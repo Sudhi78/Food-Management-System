@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FoodSafe — Add Product</title>
+  <meta name="description" content="Add a new food product to your safety inventory with expiry tracking and automated alerts." />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="app-container">
+
+  <!-- ── Top Header ── -->
+  <header class="app-header">
+    <div class="header-left">
+      <a href="products.html" class="back-btn" title="Back to Inventory">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      </a>
+      <div class="header-brand">Food<span>Safe</span></div>
+    </div>
+  </header>
+
+  <!-- ── Page Content ── -->
+  <main class="page-content">
+    <div class="page-title-bar">
+      <h2>Add Product</h2>
+    </div>
+
+    <form class="add-product-form" id="add-product-form" novalidate>
+
+      <!-- Product Icon Selection -->
+      <div>
+        <div class="form-section-title">Product Icon</div>
+        <div class="emoji-picker-row" id="emoji-picker" style="margin-top:10px;">
+          <!-- Emojis -->
+        </div>
+        <input type="hidden" id="selected-emoji" value="📦" />
+      </div>
+
+      <!-- Product Name -->
+      <div class="form-group">
+        <label for="product-name">Product Name <span style="color:var(--color-red)">*</span></label>
+        <input type="text" id="product-name" class="form-control" placeholder="e.g. Whole Milk 1L" required autocomplete="off" />
+      </div>
+
+      <!-- Category & Brand -->
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="product-category">Category</label>
+          <select id="product-category" class="select-control">
+            <option value="Dairy">🥛 Dairy</option>
+            <option value="Produce">🥬 Produce</option>
+            <option value="Bakery">🍞 Bakery</option>
+            <option value="Meat">🥩 Meat</option>
+            <option value="Seafood">🐟 Seafood</option>
+            <option value="Beverages">🥤 Beverages</option>
+            <option value="Canned">🥫 Canned</option>
+            <option value="Dry Goods">🌾 Dry Goods</option>
+            <option value="Frozen">🧊 Frozen</option>
+            <option value="General" selected>📦 General</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="product-brand">Brand</label>
+          <input type="text" id="product-brand" class="form-control" placeholder="Brand name" />
+        </div>
+      </div>
+
+      <!-- Quantity & Unit -->
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="product-qty">Quantity <span style="color:var(--color-red)">*</span></label>
+          <input type="number" id="product-qty" class="form-control" value="1" min="1" required />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label for="product-unit">Unit</label>
+          <select id="product-unit" class="select-control">
+            <option value="pcs">pcs</option>
+            <option value="kg">kg</option>
+            <option value="g">g</option>
+            <option value="L">L</option>
+            <option value="ml">ml</option>
+            <option value="loaves">loaves</option>
+            <option value="cans">cans</option>
+            <option value="bottles">bottles</option>
+            <option value="boxes">boxes</option>
+            <option value="bags">bags</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Expiry Date -->
+      <div>
+        <div class="form-section-title" style="margin-bottom:6px;">Expiry Date <span style="color:var(--color-red)">*</span></div>
+        <div class="form-group" style="margin-bottom:8px;">
+          <input type="date" id="product-expiry" class="form-control" required />
+        </div>
+        <!-- Live days remaining preview -->
+        <div class="days-remaining-preview neutral" id="days-preview">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="days-preview-text">Select an expiry date to see status</span>
+        </div>
+      </div>
+
+      <!-- Storage Location -->
+      <div class="form-group">
+        <label for="product-location">Storage Location</label>
+        <input type="text" id="product-location" class="form-control" placeholder="e.g. Refrigerator A, Shelf 2" />
+      </div>
+
+      <!-- Barcode (optional) -->
+      <div class="form-group">
+        <label for="product-barcode">Barcode (optional)</label>
+        <input type="text" id="product-barcode" class="form-control" placeholder="Scan or enter barcode" inputmode="numeric" />
+      </div>
+
+      <!-- Notes -->
+      <div class="form-group">
+        <label for="product-notes">Notes</label>
+        <textarea id="product-notes" class="textarea-control" placeholder="Additional notes or instructions…" rows="3"></textarea>
+      </div>
+
+      <!-- Alert Message Preview -->
+      <div>
+        <div class="form-section-title" style="margin-bottom:6px;">Alert Message Preview</div>
+        <div class="alert-template-box" id="alert-preview">
+          Fill in the product details above to see the alert message that will be generated.
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="form-submit-row">
+        <a href="products.html" class="btn-secondary" style="flex:1;text-align:center;">Cancel</a>
+        <button type="submit" class="btn-primary" style="flex:2;" id="save-product-btn">
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Save to Inventory
+        </button>
+      </div>
+
+    </form>
+  </main>
+
+  <!-- ── Bottom Navigation ── -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="home.html" class="nav-item" id="nav-home">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+      <div class="nav-dot"></div>
+    </a>
+    <a href="products.html" class="nav-item active" id="nav-products">
+      <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <span>Inventory</span>
+      <div class="nav-dot"></div>
+    </a>
+    <a href="scanner.html" class="nav-item" id="nav-scanner">
+      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 7h2v2H7zm0 8h2v2H7zM15 7h2v2h-2zm0 8h2v2h-2zM7 11h10"/></svg>
+      <span>Scan</span>
+      <div class="nav-dot"></div>
+    </a>
+    <a href="alerts.html" class="nav-item" id="nav-alerts">
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>Alerts</span>
+      <div class="nav-dot"></div>
+    </a>
+    <a href="contacts.html" class="nav-item" id="nav-contacts">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Contacts</span>
+      <div class="nav-dot"></div>
+    </a>
+  </nav>
+
+</div><!-- /.app-container -->
+
+<script src="../js/auth.js"></script>
+<script src="../js/data.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const session = checkSession();
+  if (!session) return;
+
+  // Emoji picker
+  const EMOJIS = ['📦','🥛','🥚','🧀','🍞','🥩','🐟','🥤','🍅','🥬','🍌','🍊','🍜','🥫','🧊','🫙','🌾','🍗','🫐','🥦'];
+  const picker = document.getElementById('emoji-picker');
+  const hiddenEmoji = document.getElementById('selected-emoji');
+
+  EMOJIS.forEach(em => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'emoji-opt';
+    btn.textContent = em;
+    if (em === '📦') btn.classList.add('selected');
+    btn.addEventListener('click', () => {
+      picker.querySelectorAll('.emoji-opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      hiddenEmoji.value = em;
+      updateAlertPreview();
+    });
+    picker.appendChild(btn);
+  });
+
+  // Days remaining live update
+  const expiryInput = document.getElementById('product-expiry');
+  expiryInput.addEventListener('change', () => {
+    updateDaysPreview();
+    updateAlertPreview();
+  });
+
+  // Category change
+  document.getElementById('product-category').addEventListener('change', updateAlertPreview);
+  document.getElementById('product-name').addEventListener('input', updateAlertPreview);
+  document.getElementById('product-qty').addEventListener('input', updateAlertPreview);
+  document.getElementById('product-location').addEventListener('input', updateAlertPreview);
+
+  // Set default expiry to today + 7
+  const defaultExpiry = new Date();
+  defaultExpiry.setDate(defaultExpiry.getDate() + 7);
+  expiryInput.value = defaultExpiry.toISOString().split('T')[0];
+  updateDaysPreview();
+  updateAlertPreview();
+
+  // Form submit
+  document.getElementById('add-product-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = document.getElementById('product-name').value.trim();
+    if (!name) { showToast('Product name is required', 'error'); return; }
+
+    const expiry = document.getElementById('product-expiry').value;
+    if (!expiry) { showToast('Please set an expiry date', 'error'); return; }
+
+    const btn = document.getElementById('save-product-btn');
+    btn.innerHTML = '<span class="spinner"></span> Saving…';
+    btn.disabled = true;
+
+    const productData = {
+      name:       name,
+      category:   document.getElementById('product-category').value,
+      brand:      document.getElementById('product-brand').value.trim(),
+      emoji:      document.getElementById('selected-emoji').value,
+      qty:        document.getElementById('product-qty').value,
+      unit:       document.getElementById('product-unit').value,
+      expiryDate: expiry,
+      location:   document.getElementById('product-location').value.trim(),
+      barcode:    document.getElementById('product-barcode').value.trim(),
+      notes:      document.getElementById('product-notes').value.trim(),
+    };
+
+    const saved = addProduct(productData);
+
+    // Add alert message
+    addMessage({
+      type:      getAlertType(saved),
+      title:     `${saved.emoji} ${saved.name} — Added`,
+      body:      buildAlertMessage(saved),
+      productId: saved.id,
+    });
+
+    setTimeout(() => {
+      showToast(`"${saved.name}" saved to inventory!`, 'success');
+      window.location.href = 'products.html';
+    }, 500);
+  });
+});
+
+function updateDaysPreview() {
+  const expiryVal = document.getElementById('product-expiry').value;
+  const previewEl = document.getElementById('days-preview');
+  const textEl    = document.getElementById('days-preview-text');
+
+  if (!expiryVal) {
+    previewEl.className = 'days-remaining-preview neutral';
+    textEl.textContent  = 'Select an expiry date to see status';
+    return;
+  }
+
+  const today   = new Date(); today.setHours(0,0,0,0);
+  const expiry  = new Date(expiryVal); expiry.setHours(0,0,0,0);
+  const daysLeft = Math.round((expiry - today) / 86400000);
+
+  if (daysLeft < 0) {
+    previewEl.className = 'days-remaining-preview danger';
+    textEl.textContent  = `Expired ${Math.abs(daysLeft)} day(s) ago — Immediate action required`;
+  } else if (daysLeft === 0) {
+    previewEl.className = 'days-remaining-preview danger';
+    textEl.textContent  = 'Expires TODAY — Prioritize use or disposal';
+  } else if (daysLeft <= 3) {
+    previewEl.className = 'days-remaining-preview warning';
+    textEl.textContent  = `Expires in ${daysLeft} day(s) — Review recommended`;
+  } else {
+    previewEl.className = 'days-remaining-preview fresh';
+    textEl.textContent  = `${daysLeft} days remaining — Product is fresh`;
+  }
+}
+
+function updateAlertPreview() {
+  const previewEl = document.getElementById('alert-preview');
+  const name   = document.getElementById('product-name').value.trim() || 'Product';
+  const cat    = document.getElementById('product-category').value;
+  const qty    = document.getElementById('product-qty').value || '1';
+  const unit   = document.getElementById('product-unit').value;
+  const loc    = document.getElementById('product-location').value.trim() || 'storage';
+  const expiry = document.getElementById('product-expiry').value;
+  const emoji  = document.getElementById('selected-emoji').value;
+
+  const mockProduct = { name, category: cat, qty, unit, expiryDate: expiry, location: loc, emoji };
+  previewEl.textContent = buildAlertMessage(mockProduct);
+}
+</script>
+</body>
+</html>

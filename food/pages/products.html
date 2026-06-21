@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FoodSafe — Inventory</title>
+  <meta name="description" content="Browse, search, and filter your food inventory. Track expiry dates and remove expired products." />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+<div class="app-container">
+
+  <!-- ── Top Header ── -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="header-brand">Food<span>Safe</span></div>
+    </div>
+    <div class="header-right">
+      <!-- User Account -->
+      <div class="user-account-wrapper">
+        <div class="user-avatar" id="avatar-btn" role="button" aria-label="Account menu">
+          <span id="user-initials">?</span>
+          <span class="provider-badge" id="user-provider">G</span>
+        </div>
+        <div class="account-dropdown" id="account-dropdown" role="menu">
+          <div class="dropdown-user-info">
+            <div class="dropdown-user-name" id="user-name">Loading…</div>
+            <div class="dropdown-user-email" id="user-email"></div>
+          </div>
+          <button class="dropdown-item" onclick="window.location.href='contacts.html'">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            My Account
+          </button>
+          <div class="separator"></div>
+          <button class="dropdown-item danger" id="signout-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Page Content ── -->
+  <main class="page-content">
+
+    <div class="page-title-bar">
+      <h2>Inventory</h2>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input
+        type="search"
+        id="product-search"
+        class="search-input"
+        placeholder="Search products, brands, locations…"
+        autocomplete="off"
+      />
+    </div>
+
+    <!-- Filter Tabs -->
+    <div class="filter-tabs" role="tablist" aria-label="Filter inventory">
+      <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true" id="tab-all">
+        All <span class="tab-count" id="count-all">0</span>
+      </button>
+      <button class="filter-tab" data-filter="expiring" role="tab" id="tab-expiring">
+        Expiring Soon <span class="tab-count" id="count-expiring">0</span>
+      </button>
+      <button class="filter-tab" data-filter="expired" role="tab" id="tab-expired">
+        Expired <span class="tab-count" id="count-expired">0</span>
+      </button>
+      <button class="filter-tab" data-filter="fresh" role="tab" id="tab-fresh">
+        Fresh <span class="tab-count" id="count-fresh">0</span>
+      </button>
+    </div>
+
+    <!-- Product List -->
+    <div class="product-list" id="product-list" role="list">
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <h4>Loading inventory…</h4>
+        <p>Please wait</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Floating Add Button ── -->
+  <a href="add-product.html" class="fab" id="fab-add" title="Add Product">
+    <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  </a>
+
+  <!-- ── Bottom Navigation ── -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="home.html" class="nav-item" id="nav-home">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+      <div class="nav-dot"></div>
+    </a>
+    <a href="products.html" class="nav-item active" id="nav-products">
+      <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <span>Inventory</span>
+      <div class="nav-dot"></div>
+    </a>
+    <a href="scanner.html" class="nav-item" id="nav-scanner">
+      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 7h2v2H7zm0 8h2v2H7zM15 7h2v2h-2zm0 8h2v2h-2zM7 11h10"/></svg>
+      <span>Scan</span>
+      <div class="nav-dot"></div>
+    </a>
+    <a href="alerts.html" class="nav-item" id="nav-alerts">
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>Alerts</span>
+      <div class="nav-dot"></div>
+    </a>
+    <a href="contacts.html" class="nav-item" id="nav-contacts">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span>Contacts</span>
+      <div class="nav-dot"></div>
+    </a>
+  </nav>
+
+</div><!-- /.app-container -->
+
+<script src="../js/auth.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/products.js"></script>
+</body>
+</html>
